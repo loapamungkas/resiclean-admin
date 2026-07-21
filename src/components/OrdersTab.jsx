@@ -9,6 +9,8 @@ import DT from 'datatables.net-dt'
 
 DataTable.use(DT)
 
+DataTableCore.ext.pager.numbers_length = 3;
+
 export default function OrdersTab({ orders, onAddOrder, onEditOrder, onDeleteOrder }) {
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('Semua')
@@ -79,7 +81,7 @@ export default function OrdersTab({ orders, onAddOrder, onEditOrder, onDeleteOrd
               <option value="Antrean">Antrean</option>
               <option value="Sedang Dicuci">Sedang Dicuci</option>
               <option value="Pengecekan">Pengecekan</option>
-              <option value="Selesai">Selesai</option>
+              <option value="Selesai">Siap</option>
               <option value="Diambil">Diambil</option>
             </select>
           </div>
@@ -96,38 +98,42 @@ export default function OrdersTab({ orders, onAddOrder, onEditOrder, onDeleteOrd
 
       {/* Main Data Table Panel */}
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden grow flex flex-col justify-between p-4">
-        <div className="overflow-x-auto w-full">
+        <div className="overflow-x-auto w-full min-w-full">
 
           {/* Bungkus tabel dengan komponen DataTable */}
           <DataTable
             ref={tableRef}
             options={{
-              pageLength: 5,
-              dom: 't<"flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 mt-4 gap-4"ip>',
+              pageLength: 10,
+pagingType: 'full_numbers',
+              dom: 't<"flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 mt-4 gap-5"ip>',
               order: [[0, 'desc']],
               searching: true,
+autoWidth: false,
               language: {
                 zeroRecords: "Tidak Ada Pesanan Ditemukan",
                 info: "Menampilkan _START_-_END_ dari _TOTAL_ pesanan",
                 infoEmpty: "Menampilkan 0 pesanan",
                 paginate: {
+first: '<i class="fa-solid fa-angles-left"></i>',
                   next: '<i class="fa-solid fa-chevron-right"></i>',
-                  previous: '<i class="fa-solid fa-chevron-left"></i>'
+                  previous: '<i class="fa-solid fa-chevron-left"></i>',
+last: '<i class="fa-solid fa-angles-right"></i>'
                 }
               }
             }}
-            className="w-full text-left border-collapse"
+            className="w-full text-left border-collapse min-w-250"
           >
             <thead>
               <tr className="bg-slate-50 border-b border-slate-100 text-slate-400 text-xs font-semibold uppercase tracking-wider">
-                <th className="py-4 px-4">Tanggal</th>
-                <th className="w-40 py-4 px-4">No. Resi</th>
-                <th className="w-40 py-4 px-4">Status</th>
-                <th className="w-40 py-4 px-4">Pelanggan</th>
-                <th className="py-4 px-4">Layanan Sepatu</th>
-                <th className="py-4 px-4">Metode Bayar</th>
-                <th className="py-4 px-4 text-right">Total Biaya</th>
-                <th className="py-4 px-4 text-center">Aksi</th>
+                <th className="w-8 md:w-16 py-4 px-4">Tanggal</th>
+                <th className="w-36 md:w-32 py-4 px-4">No. Resi</th>
+                <th className="w-38 md:w-32 py-4 px-4">Status</th>
+                <th className="w-36 md:w-32 py-4 px-4">Pelanggan</th>
+                <th className="w-50 md:w-60 py-4 px-4">Layanan Sepatu</th>
+                <th className="w-12 md:w-8 py-4 px-4">Metode Bayar</th>
+                <th className="w-16 md:w-8 py-4 px-4 text-right">Total Biaya</th>
+                <th className="w-12 md:w-8 py-4 px-4 text-center">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">

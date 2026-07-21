@@ -92,3 +92,7 @@ body {
   background: #f8fafc !important;
   cursor: not-allowed !important;
 }
+
+.ellipsis {
+  margin: 0 5px;
+}

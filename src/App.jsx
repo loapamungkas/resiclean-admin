@@ -6,17 +6,16 @@ import ProtectedRoute from './components/ProtectedRoute.jsx'
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="*" element={<Navigate to="/login" replace />} />
       <Route path="/login" element={<Login />} />
       <Route
-        path="/admin"
+        path="/"
         element={
           <ProtectedRoute>
             <Admin />
           </ProtectedRoute>
         }
       />
-      <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   )
 }

@@ -16,7 +16,7 @@ export default function Login() {
     async function checkSession() {
       const { data } = await supabase.auth.getSession()
       if (isMounted && data.session) {
-        navigate('/admin', { replace: true })
+        navigate('/', { replace: true })
       }
     }
     checkSession()
@@ -38,7 +38,7 @@ export default function Login() {
 
       if (error) throw error
 
-      navigate('/admin', { replace: true })
+      navigate('/', { replace: true })
     } catch (error) {
       console.error('Login Error:', error)
       setErrorMsg(error.message || 'Email atau kata sandi tidak valid.')
@@ -126,7 +126,7 @@ export default function Login() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-white/50 hover:text-white transition"
+                  className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-white/50 hover:text-white transition cursor-pointer"
                 >
                   <i className={`fa-solid ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
                 </button>
@@ -136,7 +136,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-brand-yellow hover:bg-yellow-400 text-brand-blue font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-brand-yellow/20 hover:shadow-brand-yellow/40 transform active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-70"
+              className="w-full bg-brand-yellow hover:bg-yellow-400 text-brand-blue font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-brand-yellow/20 hover:shadow-brand-yellow/40 transform active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
             >
               {loading ? (
                 <>
@@ -156,7 +156,7 @@ export default function Login() {
 
       {/* Footer */}
       <footer className="p-6 text-center text-xs text-white/40 z-10">
-        <p>&copy; 2026 Resiclean Shoe Cleaning. All Rights Reserved.</p>
+        <p>&copy; 2026 Resiclean. All rights reserved.</p>
       </footer>
     </div>
   )

@@ -19,7 +19,7 @@ export default function StatusBadge({ status }) {
     Selesai: {
       wrap: 'bg-emerald-50 text-emerald-700 border-emerald-100',
       dot: 'bg-emerald-500',
-      label: 'Siap Diambil',
+      label: 'Siap',
     },
     Diambil: {
       wrap: 'bg-slate-100 text-slate-600 border-slate-200',
